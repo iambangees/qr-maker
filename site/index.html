@@ -17,36 +17,37 @@
   .wrap { max-width: 700px; margin: 0 auto; padding: 28px 16px 56px; }
   h1 { font-size: 34px; margin: 6px 0 2px; letter-spacing: .2px; }
   .tag { color: var(--muted); margin: 0 0 22px; line-height: 1.55; }
-  .hero-img { width: 100%; border-radius: 16px; border: 1px solid var(--line); margin: 4px 0 20px; display: block; }
+  .hero-img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin: 4px 0 20px; display: block; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; }
   .card h2 { font-size: 19px; margin: 0 0 6px; }
   .card p.hint { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 12px; }
   label { display:block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
   label:first-of-type { margin-top: 0; }
-  input[type=text], input[type=tel], textarea { width:100%; background:#0b140e; color:var(--text); border:1px solid var(--line); border-radius:12px; padding: 13px 14px; font-size: 15px; font-family: inherit; }
+  input[type=text], input[type=tel], textarea { width:100%; background:#0b140e; color:var(--text); border:1px solid var(--line); border-radius:12px; padding: 13px 14px; font-size: 16px; font-family: inherit; }
   input:focus, textarea:focus { outline: 2px solid var(--green); border-color: transparent; }
   textarea { min-height: 74px; resize: vertical; }
-  button { background: var(--green); color:#062b16; border:0; border-radius: 10px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button { background: var(--green); color:#062b16; border:0; border-radius: 10px; padding: 12px 18px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer; }
   button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 600; }
   button:disabled { opacity: .45; cursor: default; }
   .row { display:flex; gap:10px; margin-top: 12px; flex-wrap: wrap; }
   .chips { display:flex; gap:8px; flex-wrap: wrap; margin-top: 12px; }
-  .chips button { background: transparent; color: var(--soft); border: 1px solid var(--line); font-weight: 600; font-size: 13.5px; padding: 8px 12px; }
+  .chips button { background: transparent; color: var(--soft); border: 1px solid var(--line); font-weight: 600; font-size: 13.5px; padding: 10px 12px; min-height: 40px; }
   .qr-stage { background:#ffffff; border-radius: 16px; padding: 18px; margin-top: 14px; text-align: center; min-height: 200px; display:flex; align-items:center; justify-content:center; }
   .qr-stage canvas { max-width: 100%; height: auto; display:block; margin: 0 auto; }
   .qr-stage .empty { color:#5a6b60; font-size: 15px; line-height: 1.6; padding: 30px 10px; }
   .qr-meta { color: var(--muted); font-size: 13.5px; margin-top: 10px; line-height: 1.5; }
   .slider-row { display:flex; align-items:center; gap:12px; margin-top: 14px; }
-  .slider-row input[type=range] { flex:1; accent-color: var(--green); }
+  .slider-row input[type=range] { flex:1; min-width: 0; height: 36px; accent-color: var(--green); }
   .slider-row span { font-size: 14px; color: var(--muted); white-space: nowrap; }
   .wa-out { display:none; margin-top: 14px; background:#0b140e; border:1px solid var(--line); border-radius: 12px; padding: 13px 14px; word-break: break-all; font-size: 15px; line-height: 1.6; }
   .wa-out a { color: var(--soft); }
   .err { display:none; margin-top: 12px; color:#ffb4ab; font-size: 14.5px; line-height: 1.55; }
   .phone-grid { display:flex; gap:10px; }
-  .phone-grid .cc { flex: 0 0 110px; }
-  .phone-grid .num { flex: 1; }
+  .phone-grid .cc { flex: 0 1 110px; min-width: 0; }
+  .phone-grid .num { flex: 1; min-width: 0; }
   .foot { color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 30px; }
   a { color: var(--soft); }
+  .bangees-more a { display:inline-block; padding:10px 6px; }
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
