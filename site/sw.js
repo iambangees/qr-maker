@@ -1,4 +1,4 @@
-const CACHE = "qr-maker-pwa-v2";
+const CACHE = "qr-maker-pwa-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./banner.png", "./qrcode.min.js"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
