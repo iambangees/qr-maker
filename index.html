@@ -47,6 +47,17 @@
   .phone-grid .num { flex: 1; min-width: 0; }
   .foot { color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 30px; }
   a { color: var(--soft); }
+  .ic{flex:none;vertical-align:-.22em}
+  .brand{display:flex;gap:14px;align-items:center}.brand-tile{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;color:#062b16;background:linear-gradient(145deg,#7ee2a8,#25d366 55%,#128c4a);box-shadow:0 14px 30px rgba(37,211,102,.25)}
+  .card{box-shadow:0 18px 42px rgba(0,0,0,.22);animation:rise .45s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  button{display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s,border-color .18s,background .18s}button:hover{transform:translateY(-1px)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(37,211,102,.5);outline-offset:2px}
+  .card h2{display:flex;align-items:center;gap:10px}.num-tile{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(37,211,102,.14);color:var(--soft)}
+  label{display:flex;align-items:center;gap:7px}label .ic{color:var(--soft)}
+  .empty .empty-ic{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:19px;background:#e8f7ee;color:#128c4a}
+  .err{display:none;align-items:flex-start;gap:8px}.err .ic{margin-top:1px}
+  select{background:#0b140e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;min-height:44px}
+  .options{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:14px}.options .field{flex:1 1 190px}.options label{margin-top:0}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   .bangees-more a { display:inline-block; padding:10px 6px; }
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -56,59 +67,63 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>QR Maker</h1>
+  <div class="brand"><span class="brand-tile" data-icon="qr" data-icon-size="31"></span><h1>QR Maker</h1></div>
   <p class="tag">Turn any link or text into a QR code — and turn any phone number into a WhatsApp chat link. Free, in your browser, nothing uploaded anywhere.</p>
   <img class="hero-img" src="banner.png" alt="QR Maker — a QR code and a WhatsApp chat link">
 
   <div class="card" id="qrCard">
-    <h2>1 · Make a QR code</h2>
+    <h2><span class="num-tile" data-icon="scan" data-icon-size="20"></span>Make a QR code</h2>
     <p class="hint">Paste a link, a sentence, anything. The code updates as you type. Point a phone camera at it and it opens.</p>
-    <label for="qrText">Link or text</label>
+    <label for="qrText"><span data-icon="link" data-icon-size="16"></span>Link or text</label>
     <textarea id="qrText" placeholder="https://iambangees.github.io/agent-roll-call/">https://iambangees.github.io/agent-roll-call/</textarea>
     <div class="chips" id="presets"></div>
-    <div class="qr-stage" id="qrStage"><div class="empty">Type something above and your QR code appears here.</div></div>
+    <div class="qr-stage" id="qrStage"><div class="empty"><span class="empty-ic" data-icon="qr" data-icon-size="34"></span>Type something above and your QR code appears here.</div></div>
     <p class="qr-meta" id="qrMeta"></p>
     <p class="err" id="qrErr"></p>
+    <div class="options"><div class="field"><label for="qrLevel"><span data-icon="shield" data-icon-size="16"></span>Error correction</label><select id="qrLevel"><option value="L">Low — smallest code</option><option value="M" selected>Medium — balanced</option><option value="Q">Quartile — tougher</option><option value="H">High — most resilient</option></select></div></div>
     <div class="slider-row">
-      <label for="qrSize" style="margin:0;">Size</label>
+      <label for="qrSize" style="margin:0;"><span data-icon="size" data-icon-size="16"></span>Size</label>
       <input type="range" id="qrSize" min="256" max="1024" step="64" value="512">
       <span id="qrSizeLabel">512 × 512 px</span>
     </div>
     <div class="row">
-      <button id="btnDownload">Download QR (PNG)</button>
-      <button class="ghost" id="btnCopyText">Copy the link / text</button>
+      <button id="btnDownload"><span data-icon="download" data-icon-size="18"></span>Download PNG</button>
+      <button class="ghost" id="btnDownloadSvg"><span data-icon="vector" data-icon-size="18"></span>Download SVG</button>
+      <button class="ghost" id="btnCopyText"><span data-icon="copy" data-icon-size="17"></span>Copy the link / text</button>
     </div>
   </div>
 
   <div class="card">
-    <h2>2 · WhatsApp link maker</h2>
+    <h2><span class="num-tile" data-icon="whatsapp" data-icon-size="20"></span>WhatsApp link maker</h2>
     <p class="hint">Type a number and a message and get a wa.me link — tap it and WhatsApp opens straight into a chat with that person, message already written. Handy for shop numbers, flyers and your own contact details.</p>
-    <label for="waPhone">Phone number</label>
+    <label for="waPhone"><span data-icon="phone" data-icon-size="16"></span>Phone number</label>
     <div class="phone-grid">
       <input type="text" class="cc" id="waCc" value="234" inputmode="numeric" aria-label="Country code">
       <input type="tel" class="num" id="waPhone" placeholder="803 123 4567" inputmode="tel">
     </div>
-    <label for="waMsg">Message (optional)</label>
+    <label for="waMsg"><span data-icon="message" data-icon-size="16"></span>Message (optional)</label>
     <textarea id="waMsg" placeholder="Hi! I saw your post and I'd like to ask about…"></textarea>
     <div class="row">
-      <button id="btnWa">Make my WhatsApp link</button>
+      <button id="btnWa"><span data-icon="whatsapp" data-icon-size="18"></span>Make my WhatsApp link</button>
     </div>
     <p class="err" id="waErr"></p>
     <div class="wa-out" id="waOut"></div>
     <div class="row" id="waActions" style="display:none;">
-      <button class="ghost" id="btnWaCopy">Copy link</button>
-      <button class="ghost" id="btnWaOpen">Open in WhatsApp</button>
-      <button id="btnWaQr">Make a QR of this link ↑</button>
+      <button class="ghost" id="btnWaCopy"><span data-icon="copy" data-icon-size="17"></span>Copy link</button>
+      <button class="ghost" id="btnWaOpen"><span data-icon="external" data-icon-size="17"></span>Open in WhatsApp</button>
+      <button id="btnWaQr"><span data-icon="qr" data-icon-size="18"></span>Make a QR of this link<span data-icon="arrowUp" data-icon-size="16"></span></button>
     </div>
   </div>
 
-  <p class="foot">Everything on this page runs in your browser. The QR code is drawn on your device from the text you type — nothing is sent to a server, there is no account, and the page works offline once loaded. QR codes are black on white with a quiet zone on purpose: that is what phone cameras read most reliably, so the colours are fixed. A very long link still scans, but a short link scans faster — that is why the presets use short portfolio links.</p>
+  <p class="foot"><span data-icon="lock" data-icon-size="16"></span> Everything on this page runs in your browser. The QR code is drawn on your device from the text you type — nothing is sent to a server, there is no account, and the page works offline once loaded. QR codes are black on white with a quiet zone on purpose: that is what phone cameras read most reliably, so the colours are fixed. A very long link still scans, but a short link scans faster — that is why the presets use short portfolio links.</p>
 </div>
 
-<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;">More projects by Bangees →</a></nav></footer>
+<footer class="bangees-more" style="margin-top:44px;background:#081226;color:#e8eefc;padding:22px 16px 26px;text-align:center;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><nav style="font-size:15px;line-height:2;"><a href="https://iambangees.github.io/bangees-hub/" style="color:#cfe0ff;text-decoration:none;font-weight:600;">More projects by Bangees</a></nav></footer>
+<script src="icons.js"></script>
 <script src="qrcode.min.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
+QrIcons.hydrate();
 const PRESETS = [
   ["Agent Roll Call", "https://iambangees.github.io/agent-roll-call/"],
   ["Agent Cards", "https://iambangees.github.io/agent-cards/"],
@@ -119,33 +134,33 @@ const PRESETS = [
 ];
 PRESETS.forEach(([label, url]) => {
   const b = document.createElement("button");
-  b.type = "button"; b.textContent = label;
+  b.type = "button"; b.innerHTML = QrIcons.icon("link",15) + label;
   b.onclick = () => { $("qrText").value = url; renderQR(); $("qrText").focus(); };
   $("presets").appendChild(b);
 });
 
-let qrCanvas = null, lastText = "";
+let qrCanvas = null, lastText = "", lastQr = null;
 function renderQR() {
   const text = $("qrText").value.trim();
   const stage = $("qrStage"), err = $("qrErr"), meta = $("qrMeta");
   err.style.display = "none"; meta.textContent = "";
   if (!text) {
-    stage.innerHTML = '<div class="empty">Type something above and your QR code appears here.</div>';
-    qrCanvas = null; lastText = ""; return;
+    stage.innerHTML = '<div class="empty"><span class="empty-ic">' + QrIcons.icon('qr',34) + '</span>Type something above and your QR code appears here.</div>';
+    qrCanvas = null; lastQr = null; lastText = ""; return;
   }
   if (typeof qrcode === "undefined") {
     err.textContent = "The QR library did not load — check your connection and reload the page.";
-    err.style.display = "block"; return;
+    err.innerHTML = QrIcons.icon("alert",18) + "<span>" + err.textContent + "</span>"; err.style.display = "flex"; return;
   }
   let qr;
   try {
-    qr = qrcode(0, "M");
+    qr = qrcode(0, $("qrLevel").value);
     qr.addData(text);
     qr.make();
   } catch (e) {
-    stage.innerHTML = '<div class="empty">That text is too long for one QR code — shorten the link (a link shortener helps) and try again.</div>';
-    err.textContent = "Too much text for a single QR code.";
-    err.style.display = "block"; qrCanvas = null; return;
+    stage.innerHTML = '<div class="empty"><span class="empty-ic">' + QrIcons.icon('alert',32) + '</span>That text is too long for one QR code — shorten the link (a link shortener helps) and try again.</div>';
+    err.innerHTML = QrIcons.icon("alert",18) + "<span>Too much text for a single QR code.</span>";
+    err.style.display = "flex"; qrCanvas = null; lastQr = null; return;
   }
   const size = parseInt($("qrSize").value, 10);
   const count = qr.getModuleCount();
@@ -163,11 +178,12 @@ function renderQR() {
   }
   stage.innerHTML = "";
   stage.appendChild(canvas);
-  qrCanvas = canvas; lastText = text;
-  meta.textContent = text.length + " characters · " + count + "×" + count + " modules · scans with any phone camera.";
+  qrCanvas = canvas; lastQr = qr; lastText = text;
+  meta.innerHTML = QrIcons.icon("check",15) + " " + text.length + " characters · " + count + "×" + count + " modules · scans with any phone camera.";
 }
 let debounce = null;
 $("qrText").addEventListener("input", () => { clearTimeout(debounce); debounce = setTimeout(renderQR, 150); });
+$("qrLevel").addEventListener("change", renderQR);
 $("qrSize").addEventListener("input", () => {
   $("qrSizeLabel").textContent = $("qrSize").value + " × " + $("qrSize").value + " px";
   renderQR();
@@ -183,10 +199,18 @@ $("btnDownload").onclick = () => {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }, "image/png");
 };
+$("btnDownloadSvg").onclick = () => {
+  if (!lastQr) return;
+  const count = lastQr.getModuleCount(), quiet = 4, total = count + quiet * 2;
+  let path = "";
+  for (let r = 0; r < count; r++) for (let c = 0; c < count; c++) if (lastQr.isDark(r, c)) path += `M${c + quiet} ${r + quiet}h1v1h-1z`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}"><rect width="${total}" height="${total}" fill="#fff"/><path d="${path}" fill="#000"/></svg>`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"})); a.download = "qr-code.svg"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
 $("btnCopyText").onclick = async () => {
   const text = $("qrText").value.trim();
   if (!text) return;
-  try { await navigator.clipboard.writeText(text); $("btnCopyText").textContent = "Copied ✓"; setTimeout(() => $("btnCopyText").textContent = "Copy the link / text", 1600); }
+  try { await navigator.clipboard.writeText(text); $("btnCopyText").innerHTML = QrIcons.icon("check",17) + "Copied"; setTimeout(() => $("btnCopyText").innerHTML = QrIcons.icon("copy",17) + "Copy the link / text", 1600); }
   catch (e) { $("btnCopyText").textContent = "Copy failed — long-press to copy manually"; }
 };
 
@@ -212,14 +236,14 @@ $("btnWa").onclick = () => {
   const res = buildWaLink($("waCc").value, $("waPhone").value, $("waMsg").value);
   const err = $("waErr"), out = $("waOut"), actions = $("waActions");
   err.style.display = "none";
-  if (!res.ok) { err.textContent = res.error; err.style.display = "block"; out.style.display = "none"; actions.style.display = "none"; return; }
+  if (!res.ok) { err.innerHTML = QrIcons.icon("alert",18) + "<span>" + res.error + "</span>"; err.style.display = "flex"; out.style.display = "none"; actions.style.display = "none"; return; }
   lastWaLink = res.link;
   out.innerHTML = 'Your link: <a href="' + res.link + '" target="_blank" rel="noopener">' + res.link + "</a>";
   out.style.display = "block"; actions.style.display = "flex";
 };
 $("btnWaCopy").onclick = async () => {
   if (!lastWaLink) return;
-  try { await navigator.clipboard.writeText(lastWaLink); $("btnWaCopy").textContent = "Copied ✓"; setTimeout(() => $("btnWaCopy").textContent = "Copy link", 1600); }
+  try { await navigator.clipboard.writeText(lastWaLink); $("btnWaCopy").innerHTML = QrIcons.icon("check",17) + "Copied"; setTimeout(() => $("btnWaCopy").innerHTML = QrIcons.icon("copy",17) + "Copy link", 1600); }
   catch (e) { $("btnWaCopy").textContent = "Copy failed — long-press the link to copy it"; }
 };
 $("btnWaOpen").onclick = () => { if (lastWaLink) window.open(lastWaLink, "_blank", "noopener"); };
@@ -231,6 +255,7 @@ $("btnWaQr").onclick = () => {
 };
 renderQR();
 </script>
+<script>document.querySelector(".bangees-more a").insertAdjacentHTML("afterbegin", QrIcons.icon("sparkles",16)+" ");document.querySelector(".bangees-more a").insertAdjacentHTML("beforeend", " "+QrIcons.icon("arrow",16));</script>
 <script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }</script>
 </body>
 </html>
