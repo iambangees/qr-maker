@@ -1,0 +1,14 @@
+const puppeteer=require('/home/hatch/workspace/demo-video/node_modules/puppeteer');
+const http=require('http'),fs=require('fs'),path=require('path'),assert=require('assert');
+const root=path.join(__dirname,'site'),types={'.html':'text/html','.js':'text/javascript','.png':'image/png','.webmanifest':'application/json'};
+const server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split('?')[0]);if(p==='/')p='/index.html';const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)){res.writeHead(404);return res.end()}res.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res)});
+(async()=>{await new Promise(r=>server.listen(0,r));const port=server.address().port;const browser=await puppeteer.launch({args:['--no-sandbox']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.setViewport({width:1280,height:900});await page.goto(`http://127.0.0.1:${port}/`,{waitUntil:'networkidle0'});
+await page.type('#waPhone','803 123 4567');await page.click('#btnWa');await new Promise(r=>setTimeout(r,300));
+let m=await page.evaluate(()=>({svgs:document.querySelectorAll('svg.ic').length,text:document.body.innerText,overflow:document.documentElement.scrollWidth-innerWidth,canvas:!!document.querySelector('#qrStage canvas'),wa:document.getElementById('waOut').innerText,level:document.getElementById('qrLevel').value}));
+assert(m.svgs>=24,'svg '+m.svgs);assert(m.canvas&&m.wa.includes('wa.me/2348031234567'));assert(!/[\u{1F000}-\u{1FAFF}\u2600-\u27BF]/u.test(m.text),'emoji DOM');assert(m.overflow<=1,'overflow '+m.overflow);
+await page.screenshot({path:path.join(__dirname,'test-screenshot-desktop.png'),fullPage:true});
+await page.setViewport({width:360,height:740});await new Promise(r=>setTimeout(r,300));m=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth}));assert(m.overflow<=1,'mobile overflow '+m.overflow);
+await page.screenshot({path:path.join(__dirname,'test-screenshot-mobile.png'),fullPage:true});
+assert(!errors.length,errors.join('; '));await browser.close();server.close();console.log('QR Maker browser tests passed (zero-emoji DOM, QR + WhatsApp logic, responsive)');
+})().catch(e=>{console.error(e);server.close();process.exit(1)});
